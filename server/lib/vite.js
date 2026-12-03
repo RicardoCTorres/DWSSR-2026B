@@ -24,7 +24,7 @@ export function viteAssets() {
   const isDev = process.env.NODE_ENV !== 'production';
   // rescatando la url del servidor de desarooloo
   const viteDevServer =
-    process.env.VITE_SERVER || 'https://glorious-spork-7v9xxwjgp4543xjp6-5173.app.github.dev';
+  process.env.VITE_SERVER || 'https://glorious-spork-7v9xxwjgp4543xjp6-5173.app.github.dev';
   if (isDev) {
     //el desarollo cargamos los archivos del frontend directamente del servidor de desarrollo de vite
     return `

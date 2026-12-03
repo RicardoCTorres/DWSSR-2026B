@@ -1,3 +1,3 @@
 export default function getHomeViewModel() {
-  return { title: 'Kcreisi' };
+  return { title: ' ProjNotes Kcreisi' };
 }
