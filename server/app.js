@@ -20,10 +20,7 @@ import morgan from 'morgan';
 
 // Se importan las rutas de la aplicacion
 
-//import homeRouter from '#routes/index.js';
-import {homeRouter, diagRouter} from '#routes/index.js';
-// eslint-disable-next-line import-x/no-rename-default
-import usersRouter from '#routes/users.js';
+import addRoutes from '#routes/index.js';
 //import { registerViteHelper } from './lib/vite.js';
 //importwando la funcion de configuracion de hbs
 import configureHandlebars from './lib/handlebars.js';
@@ -62,13 +59,8 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 // Registramos las rutas
 //debug('🖼 Registramos las rutas');
 logger.debug('🖼 Registramos las rutas');
-//SE enruta solo si esta en modo desarollo
-app.use('/', homeRouter);
-if (process.env.NODE_ENV !== 'production') {
-  app.use('/', diagRouter);
-}
-app.use('/users', usersRouter);
-
+// Agregamos las rutas utilizando la función addRoutes
+addRoutes(app);
 // Catch 404 and forward to error handler
 app.use((req, res, next) => {
   next(createError(404));
